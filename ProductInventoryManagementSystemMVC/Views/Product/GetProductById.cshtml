@@ -1,0 +1,81 @@
+﻿@model ProductInventoryManagementSystemMVC.Models.Product
+@addTagHelper "*, Microsoft.AspNetCore.Mvc.TagHelpers"
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details | Inventory Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div class="inventory-page">
+        <header class="inventory-header">
+            <div class="inventory-header-inner">
+                <a asp-action="GetProducts" class="brand-mark">
+                    <span class="brand-icon">PI</span>
+                    <span><span class="brand-title d-block">Product Inventory</span><span class="brand-subtitle">Management System</span></span>
+                </a>
+                <div class="d-flex align-items-center gap-3">
+                    <a asp-action="Dashboard" class="header-link">Dashboard</a>
+                    <span class="small text-white-50">Inventory workspace</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="inventory-content">
+            <div class="page-heading d-flex flex-wrap justify-content-between align-items-end gap-3">
+                <div>
+                    <h1>Product details</h1>
+                    <p>Review the complete information for this inventory item.</p>
+                </div>
+                <a asp-action="GetProducts" class="btn btn-outline-secondary">Back to inventory</a>
+            </div>
+
+            <div class="inventory-card">
+                <div class="inventory-card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <h2>@Model.ProductName</h2>
+                        <span class="product-id">Inventory ID #@Model.Id</span>
+                    </div>
+                    <span class="category-badge">@Model.Category</span>
+                </div>
+                <div class="inventory-card-body">
+                    <div class="row g-4">
+                        <div class="col-sm-6 col-lg-4">
+                            <span class="detail-label">Product name</span>
+                            <div class="detail-value">@Model.ProductName</div>
+                        </div>
+                        <div class="col-sm-6 col-lg-4">
+                            <span class="detail-label">Category</span>
+                            <div class="detail-value">@Model.Category</div>
+                        </div>
+                        <div class="col-sm-6 col-lg-4">
+                            <span class="detail-label">Price</span>
+                            <div class="detail-value">@Model.Price?.ToString("C")</div>
+                        </div>
+                        <div class="col-sm-6 col-lg-4">
+                            <span class="detail-label">Available quantity</span>
+                            <div class="detail-value"><span class="quantity-badge">@Model.Quantity</span></div>
+                        </div>
+                        <div class="col-sm-6 col-lg-4">
+                            <span class="detail-label">Supplier</span>
+                            <div class="detail-value">@Model.Supplier</div>
+                        </div>
+                        <div class="col-sm-6 col-lg-4">
+                            <span class="detail-label">Expiry date</span>
+                            <div class="detail-value">@Model.ExpiryDate.ToString("dd MMM yyyy")</div>
+                        </div>
+                    </div>
+
+                    <div class="action-row">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary px-4">Edit product</a>
+                        <a asp-action="GetProducts" class="btn btn-outline-secondary">Back to inventory</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

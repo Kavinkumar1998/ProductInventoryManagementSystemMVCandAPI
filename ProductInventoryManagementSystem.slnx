@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ProductInventoryManagementSystem/ProductInventoryManagementSystem.csproj" />
+  <Project Path="ProductInventoryManagementSystemMVC/ProductInventoryManagementSystemMVC.csproj" Id="37975a49-014e-4ecc-966d-d861df4c48f3" />
+</Solution>

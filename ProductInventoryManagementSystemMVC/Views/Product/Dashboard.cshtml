@@ -1,0 +1,156 @@
+﻿@model ProductInventoryManagementSystemMVC.Models.InventoryDashboardVeiwModel
+@addTagHelper "*, Microsoft.AspNetCore.Mvc.TagHelpers"
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inventory Dashboard | Product Inventory</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <div class="inventory-page">
+        <header class="inventory-header">
+            <div class="inventory-header-inner">
+                <a asp-action="Dashboard" class="brand-mark">
+                    <span class="brand-icon">PI</span>
+                    <span><span class="brand-title d-block">Product Inventory</span><span class="brand-subtitle">Management System</span></span>
+                </a>
+                <div class="d-flex align-items-center gap-3">
+                    <a asp-action="GetProducts" class="header-link">Products</a>
+                    <span class="small text-white-50">Inventory workspace</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="inventory-content">
+            <div class="page-heading d-flex flex-wrap justify-content-between align-items-end gap-3">
+                <div>
+                    <h1>Inventory dashboard</h1>
+                    <p>Track stock levels and quickly find the products your team needs.</p>
+                </div>
+                <a asp-action="Create" class="btn btn-primary px-4">+ Add product</a>
+            </div>
+
+            <div class="dashboard-stats mb-4">
+                <div class="stat-card">
+                    <span class="stat-label">Total products</span>
+                    <strong class="stat-value">@Model.TotalProductCount</strong>
+                    <span class="stat-caption">Items in inventory</span>
+                </div>
+                <div class="stat-card stat-card-warning">
+                    <span class="stat-label">Low stock</span>
+                    <strong class="stat-value">@Model.LowStockProducts.Count</strong>
+                    <span class="stat-caption">Below @Model.LowStockThreshold units</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Categories</span>
+                    <strong class="stat-value">@Model.Categories.Count</strong>
+                    <span class="stat-caption">Product groups</span>
+                </div>
+            </div>
+
+            <div class="inventory-card mb-4">
+                <div class="inventory-card-header">
+                    <h2>Find products</h2>
+                </div>
+                <div class="inventory-card-body">
+                    <form asp-action="Dashboard" method="get" class="row g-3 align-items-end">
+                        <div class="col-lg-6">
+                            <label for="search" class="form-label">Search products</label>
+                            <input id="search" name="search" value="@Model.Search" class="form-control" placeholder="Search by product, supplier, or category" />
+                        </div>
+                        <div class="col-lg-4">
+                            <label for="category" class="form-label">Filter by category</label>
+                            <select id="category" name="category" class="form-select">
+                                <option value="">All categories</option>
+                                @foreach (var category in Model.Categories)
+                                {
+                                    <option value="@category" selected="@(string.Equals(category, Model.SelectedCategory, StringComparison.OrdinalIgnoreCase))">@category</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-lg-2 d-flex gap-2">
+                            <button type="submit" class="btn btn-primary flex-grow-1">Search</button>
+                            <a asp-action="Dashboard" class="btn btn-outline-secondary">Clear</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            @if (Model.LowStockProducts.Any())
+            {
+                <div class="low-stock-alert mb-4" role="alert">
+                    <div class="low-stock-heading">
+                        <span class="alert-icon">!</span>
+                        <div>
+                            <strong>Low stock alert</strong>
+                            <p class="mb-0">@Model.LowStockProducts.Count product(s) have fewer than @Model.LowStockThreshold units remaining.</p>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table dashboard-table mb-0">
+                            <thead>
+                                <tr><th>Product</th><th>Category</th><th>Quantity left</th><th>Supplier</th><th></th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var product in Model.LowStockProducts)
+                                {
+                                    <tr>
+                                        <td class="product-name">@product.ProductName</td>
+                                        <td>@product.Category</td>
+                                        <td><span class="low-stock-quantity">@product.Quantity</span></td>
+                                        <td>@product.Supplier</td>
+                                        <td class="text-end"><a asp-action="Edit" asp-route-id="@product.Id" class="btn btn-sm btn-outline-danger">Restock</a></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+
+            <div class="inventory-card">
+                <div class="inventory-card-header d-flex justify-content-between align-items-center">
+                    <h2>Matching products</h2>
+                    <span class="text-muted small">@Model.Products.Count result(s)</span>
+                </div>
+                @if (Model.Products.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table inventory-table mb-0">
+                            <thead>
+                                <tr><th>Product</th><th>Category</th><th>Price</th><th>Quantity</th><th>Supplier</th><th class="text-end">Actions</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var product in Model.Products)
+                                {
+                                    <tr>
+                                        <td><span class="product-name d-block">@product.ProductName</span><span class="product-id">ID #@product.Id</span></td>
+                                        <td><span class="category-badge">@product.Category</span></td>
+                                        <td class="fw-semibold">@product.Price?.ToString("C")</td>
+                                        <td><span class="quantity-badge @(product.Quantity < Model.LowStockThreshold ? "quantity-low" : "")">@product.Quantity</span></td>
+                                        <td>@product.Supplier</td>
+                                        <td class="text-end text-nowrap">
+                                            <a asp-action="GetProductById" asp-route-id="@product.Id" class="btn btn-sm btn-outline-info">Details</a>
+                                            <a asp-action="Edit" asp-route-id="@product.Id" class="btn btn-sm btn-outline-warning">Edit</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="empty-state">
+                        <h3 class="h5">No matching products</h3>
+                        <p class="mb-0">Try a different search term or category.</p>
+                    </div>
+                }
+            </div>
+        </main>
+    </div>
+</body>
+</html>

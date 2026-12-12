@@ -1,0 +1,82 @@
+﻿@model ProductInventoryManagementSystemMVC.Models.Product
+@addTagHelper "*, Microsoft.AspNetCore.Mvc.TagHelpers"
+
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Product | Inventory Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/dist/jquery.validate.unobtrusive.min.js"></script>
+</head>
+<body>
+<div class="inventory-page">
+    <header class="inventory-header">
+        <div class="inventory-header-inner">
+            <a asp-action="GetProducts" class="brand-mark">
+                <span class="brand-icon">PI</span>
+                <span><span class="brand-title d-block">Product Inventory</span><span class="brand-subtitle">Management System</span></span>
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <a asp-action="Dashboard" class="header-link">Dashboard</a>
+                <span class="small text-white-50">Inventory workspace</span>
+            </div>
+        </div>
+    </header>
+    <main class="inventory-content">
+        <div class="page-heading">
+            <h1>Update product details</h1>
+            <p>Review the information and save your changes when everything is correct.</p>
+        </div>
+        <div class="inventory-card">
+            <div class="inventory-card-header"><h2>Product information</h2></div>
+            <div class="inventory-card-body">
+   <form asp-action="Edit" method="post" class="row g-4">
+            @Html.AntiForgeryToken()
+            <div class="col-md-6">
+                <label asp-for="ProductName" class="form-label"></label>
+                <input asp-for="ProductName" class="form-control" />
+                <span asp-validation-for="ProductName" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Category" class="form-label"></label>
+                <input asp-for="Category" class="form-control" placeholder="e.g. Electronics" />
+                <span asp-validation-for="Category" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Price" class="form-label"></label>
+                <input asp-for="Price" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+            <div class="col-md-2">
+                <label asp-for="Quantity" class="form-label"></label>
+                <input asp-for="Quantity" class="form-control" />
+                <span asp-validation-for="Quantity" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Supplier" class="form-label"></label>
+                <input asp-for="Supplier" class="form-control" />
+                <span asp-validation-for="Supplier" class="text-danger"></span>
+            </div>
+          
+            <div class="col-md-4">
+                <label asp-for="ExpiryDate" class="form-label"></label>
+                <input asp-for="ExpiryDate" type="date" class="form-control" />
+                <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+            </div>
+            
+            <div class="col-12">
+                <div class="action-row">
+                    <button type="submit" class="btn btn-primary px-4">Save changes</button>
+                    <a asp-action="GetProducts" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </div>
+        </form>
+            </div>
+        </div>
+    </main>
+</div>
+</body>
+</html>
